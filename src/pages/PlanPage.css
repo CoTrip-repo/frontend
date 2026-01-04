@@ -1,0 +1,1330 @@
+.plan-container {
+  display: flex;
+  height: calc(100vh - var(--header-height));
+}
+
+.plan-sidebar {
+  width: 350px;
+  border-right: 1px solid var(--border);
+  background: white;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.plan-map {
+  flex: 1;
+  background: #e2e8f0;
+  position: relative;
+  min-height: 0;
+  /* flex 자식이 높이를 제대로 계산하도록 */
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.day-selector {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-x: auto;
+}
+
+.day-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.day-tab:hover {
+  border-color: #008b8b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 139, 139, 0.15);
+}
+
+.day-tab.active {
+  background: linear-gradient(135deg, #008b8b 0%, #006666 100%);
+  border-color: #006666;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 139, 139, 0.3);
+}
+
+.day-number {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.day-date {
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.day-tab.active .day-date {
+  opacity: 0.9;
+}
+
+/* Timeline Wrapper */
+.schedule-list {
+  position: relative;
+  padding-left: 1rem;
+}
+
+/* Vertical Guide Line */
+.schedule-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 27px; /* Adjust based on timeline dot position */
+  width: 2px;
+  background: #e2e8f0;
+  z-index: 0;
+}
+
+.schedule-item {
+  position: relative;
+  margin-bottom: 2.5rem; /* Increased spacing */
+  z-index: 1; /* Above the guide line */
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Timeline Dot */
+.schedule-time-dot {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid var(--primary);
+  margin-top: 6px; /* Align with top of content */
+  box-shadow: 0 0 0 4px white; /* Mask the line behind */
+  position: absolute;
+  left: 5px;
+}
+
+.schedule-content-wrapper {
+  flex: 1;
+  padding-left: 2rem; /* Make room for the dot */
+}
+
+.collab-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  background: var(--secondary);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+/* Dropdown Menu Styles */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  background: white;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 6px;
+  z-index: 50;
+  transform-origin: top right;
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.dropdown-item:hover {
+  background: #f3f4f6;
+}
+
+.dropdown-item-danger {
+  color: #dc2626;
+}
+
+.dropdown-item-danger:hover {
+  background: #fef2f2;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #f3f4f6;
+  margin: 4px 0;
+}
+
+/* Dropdown Animation - 아래로 펼쳐지는 애니메이션 */
+.slide-fade-enter-active {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-fade-leave-active {
+  transition: all 0.15s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.slide-fade-enter-from {
+  transform: translateY(-8px) scale(0.96);
+  opacity: 0;
+}
+
+.slide-fade-leave-to {
+  transform: translateY(-4px) scale(0.98);
+  opacity: 0;
+}
+
+/* Chat Sidebar Styles */
+.chat-sidebar {
+  width: 380px;
+  border-left: 1px solid var(--border);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 사이드바 전체 스크롤 방지 */
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.chat-message {
+  display: flex;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.chat-message.my-message {
+  justify-content: flex-end;
+}
+
+.chat-message-content {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.my-message .chat-message-content {
+  align-items: flex-end;
+}
+
+.chat-message-header {
+  margin-bottom: 0.25rem;
+  margin-left: 0.25rem;
+}
+
+.chat-message-name {
+  font-size: 13px;
+  color: #666;
+}
+
+.chat-bubble-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chat-message-text {
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  position: relative;
+}
+
+/* 상대방 말풍선 */
+.chat-message .chat-message-text {
+  background: #f3f4f6;
+  color: #374151;
+  border-top-left-radius: 2px;
+}
+
+/* 내 말풍선 */
+.my-message .chat-message-text {
+  background: var(--primary);
+  /* 서비스 메인 컬러 */
+  color: white;
+  border-radius: 12px;
+  border-top-right-radius: 2px;
+}
+
+.chat-message-time {
+  font-size: 11px;
+  color: #9ca3af;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+.chat-input-container {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: white;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.chat-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.chat-send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chat Sidebar Animation - 오른쪽에서 슬라이드 */
+.slide-left-enter-active {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-left-leave-active {
+  transition: all 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.slide-left-enter-from {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-left-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+/* Collaborative Editing Animations */
+.textarea.border-primary {
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%,
+  100% {
+    border-color: hsl(var(--p));
+    box-shadow: 0 0 0 0 hsla(var(--p), 0.4);
+  }
+
+  50% {
+    border-color: hsl(var(--p) / 0.8);
+    box-shadow: 0 0 0 4px hsla(var(--p), 0.1);
+  }
+}
+
+.textarea:disabled {
+  background-color: #f9fafb;
+  cursor: not-allowed;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Modern Editing Badge Styles */
+.editing-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.95));
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 12px rgba(59, 130, 246, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  z-index: 20;
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.avatar-badge {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-initial {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3b82f6;
+  text-transform: uppercase;
+}
+
+.edit-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.3);
+  animation: editPulse 2s ease-in-out infinite;
+}
+
+@keyframes editPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.editing-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Location Change Button */
+.location-change-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.location-change-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transform: scale(1.1);
+}
+
+.location-change-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.location-change-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.location-change-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Delete Attraction Button */
+.delete-attraction-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.delete-attraction-btn:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+.delete-attraction-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.delete-attraction-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.delete-attraction-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Add Schedule Button */
+.add-schedule-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-schedule-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.08);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.4s,
+    height 0.4s;
+}
+
+.add-schedule-btn:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.add-schedule-btn:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border-color: #3b82f6;
+  color: #3b82f6;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+.add-schedule-btn:active {
+  transform: translateY(0);
+}
+
+.add-schedule-btn svg,
+.add-schedule-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.add-schedule-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Time Select Styling - Modern Small Select */
+.time-select {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px; /* Reduced from 15px */
+  font-weight: 600;
+  color: #1e293b;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px; /* Standard rounded instead of full pill for select */
+  padding: 4px 28px 4px 10px; /* More compact padding */
+  transition: all 0.2s ease;
+  cursor: pointer;
+  appearance: none;
+  /* Brand color chevron */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233b82f6' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  min-width: 85px; /* Reduced min-width */
+}
+
+.time-select:hover {
+  border-color: #3b82f6;
+  background-color: #f8fafc;
+}
+
+.time-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Textarea Base Styling */
+/* Textarea Base Styling - Soft Fill Style */
+.textarea {
+  display: block;
+  width: 100%;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px; /* Slightly tighter padding to maximize space */
+  transition: all 0.2s ease;
+  resize: none;
+  box-sizing: border-box; /* Ensure padding doesn't overflow */
+}
+
+.textarea:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.textarea::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.textarea:disabled {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  cursor: not-allowed;
+  color: #64748b;
+}
+
+/* Textarea States */
+.textarea-editing-me {
+  background: linear-gradient(to bottom, #ffffff 0%, #eff6ff 100%);
+  border-color: #3b82f6 !important;
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.12),
+    0 4px 16px rgba(59, 130, 246, 0.2),
+    inset 0 1px 2px rgba(59, 130, 246, 0.05);
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(59, 130, 246, 0.12),
+      0 4px 16px rgba(59, 130, 246, 0.2),
+      inset 0 1px 2px rgba(59, 130, 246, 0.05);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(59, 130, 246, 0.15),
+      0 6px 20px rgba(59, 130, 246, 0.25),
+      inset 0 1px 2px rgba(59, 130, 246, 0.08);
+  }
+}
+
+.textarea-locked {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-color: #cbd5e1;
+  cursor: not-allowed;
+  color: #64748b;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.05),
+    inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.editing-locked {
+  background: linear-gradient(135deg, #fafbfc 0%, #f3f4f6 100%);
+  border: 1.5px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Lock Overlay */
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.75) 0%, rgba(241, 245, 249, 0.75) 100%);
+  backdrop-filter: blur(3px);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed;
+  animation: fadeIn 0.2s ease-out;
+  pointer-events: all;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lock-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.lock-icon {
+  width: 32px;
+  height: 32px;
+  color: #64748b;
+  animation: lockShake 0.5s ease-in-out;
+}
+
+@keyframes lockShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-5deg);
+  }
+
+  75% {
+    transform: rotate(5deg);
+  }
+}
+
+.lock-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* New Card Style for Schedule Content */
+.schedule-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1rem; /* Slightly reduced padding to allow content to be wider */
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+  width: 100%; /* Ensure card takes full width of wrapper */
+}
+
+.schedule-card:hover {
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+
+.attraction-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.attraction-address {
+  font-size: 0.825rem;
+  color: #64748b;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Chat Sidebar Styles */
+.chat-sidebar {
+  width: 380px;
+  border-left: 1px solid var(--border);
+  background: white;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* 사이드바 전체 스크롤 방지 */
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  /* 버튼 위치 기준점 */
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  /* gap: 1.25rem;  <-- gap 제거 */
+}
+
+.chat-message {
+  display: flex;
+  width: 100%;
+  margin-bottom: 2px;
+  /* 메시지 간 간격 좁게 기본 설정 */
+  margin-top: 5px;
+  /* 새로운 그룹(말풍선) 시작 시 상단 여백 */
+}
+
+.chat-message.my-message {
+  justify-content: flex-end;
+}
+
+.chat-message-content {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.my-message .chat-message-content {
+  align-items: flex-end;
+}
+
+.chat-message-header {
+  margin-bottom: 0.25rem;
+  margin-left: 0.25rem;
+}
+
+.chat-message-name {
+  font-size: 13px;
+  color: #666;
+}
+
+.chat-bubble-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.chat-message-text {
+  padding: 0.4rem 0.8rem;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  position: relative;
+}
+
+/* 상대방 말풍선 */
+.chat-message .chat-message-text {
+  background: #f3f4f6;
+  color: #374151;
+  border-top-left-radius: 2px;
+}
+
+/* 내 말풍선 */
+.my-message .chat-message-text {
+  background: var(--primary);
+  /* 서비스 메인 컬러 */
+  color: white;
+  border-radius: 12px;
+  border-top-right-radius: 2px;
+}
+
+.chat-message-time {
+  font-size: 11px;
+  color: #9ca3af;
+  white-space: nowrap;
+  margin-bottom: 2px;
+}
+
+.chat-input-container {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border);
+  background: white;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.chat-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.chat-send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover:not(:disabled) {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.chat-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chat Sidebar Animation - 오른쪽에서 슬라이드 */
+.slide-left-enter-active {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-left-leave-active {
+  transition: all 0.25s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.slide-left-enter-from {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-left-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.chat-date-separator {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0 0.5rem;
+  /* 아래 여백 줄임 */
+}
+
+.chat-date-separator span {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.scroll-bottom-btn {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #4b5563;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 10;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.scroll-bottom-btn:hover {
+  background: #f8fafc;
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-color: #cbd5e1;
+  color: #1f2937;
+}
+
+.system-message {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+  /* 위아래 여백 줄임 */
+}
+
+.system-message span {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #4b5563;
+  /* 진한 회색 */
+  font-weight: 500;
+}
+
+/* 그룹화된 메시지 스타일 */
+.chat-message.same-group {
+  margin-top: -16px !important;
+}
+
+/* Toast Notification Animation */
+.toast-fade-enter-active,
+.toast-fade-leave-active {
+  transition: all 0.3s ease;
+}
+
+.toast-fade-enter-from,
+.toast-fade-leave-to {
+  opacity: 0;
+  transform: translate(-50%, 20px) !important;
+}
+
+/* Participants Dropdown Styles */
+.participants-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.participants-toggle:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border-color: #cbd5e1;
+  color: #1e293b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.participants-toggle.active {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #3b82f6;
+  color: #1e40af;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.participants-toggle svg {
+  flex-shrink: 0;
+}
+
+.participants-toggle .chevron {
+  transition: transform 0.2s ease;
+  margin-left: 2px;
+}
+
+.participants-toggle .chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.participants-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  /* 간격 조금 더 줌 */
+  min-width: 240px;
+  /* 너비 약간 늘림 */
+  background: white;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  padding: 8px;
+  z-index: 50;
+  transform-origin: top center;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  cursor: default;
+}
+
+.participant-item:hover {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.participant-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.participant-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.leader-badge {
+  padding: 3px 8px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(251, 191, 36, 0.3);
+}
+
+/* Slide Down Animation for Participants Dropdown */
+.slide-down-enter-active {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide-down-leave-active {
+  transition: all 0.15s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.slide-down-enter-from {
+  transform: translateX(-50%) translateY(-8px) scale(0.96);
+  opacity: 0;
+}
+
+.slide-down-leave-to {
+  transform: translateX(-50%) translateY(-4px) scale(0.98);
+  opacity: 0;
+}
+
+/* Kakao Map Button */
+.kakaomap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #fee500;
+  color: #3b82f6;
+  /* 파란색 마커 */
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.kakaomap-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  background-color: #ffeb00;
+}
+
+.kakaomap-btn:active {
+  transform: translateY(0);
+}
+
+/* Custom Time Dropdown Menu */
+.time-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0; /* Removed gap to attach to button */
+  background: white;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+    0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f1f5f9;
+  z-index: 50;
+  max-height: 240px;
+  overflow-y: auto;
+  width: 140px;
+  padding: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.time-dropdown-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.time-dropdown-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.time-dropdown-menu::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+
+.time-dropdown-item {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 8px;
+  margin-bottom: 2px;
+}
+
+.time-dropdown-item:last-child {
+  margin-bottom: 0;
+}
+
+.time-dropdown-item:hover {
+  background-color: #f1f5f9;
+  color: #3b82f6;
+}
+
+.time-dropdown-item.active {
+  background-color: #eff6ff;
+  color: #3b82f6;
+  font-weight: 700;
+}
