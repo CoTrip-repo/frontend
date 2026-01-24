@@ -231,10 +231,39 @@ const fetchRecommendations = async () => {
 
   try {
     const data = await getAiRecommendations(props.planId, 15)
-    recommendations.value = data
-    chatMessageCount.value = data.chat_message_count
 
-    if (data.category_groups.length === 0) {
+    // Fallback 응답 처리
+    if (data.fallback && data.recommendations) {
+      // Fallback 데이터를 정상 AI 응답 구조로 변환
+      const fallbackAttractions = data.recommendations.map(attr => ({
+        attraction_id: attr.id,
+        name: attr.title,
+        address: attr.addr1 || '',
+        image_url: attr.image1,
+        category: attr.contentTypeName || '관광지',
+        relevance_score: 0.8, // Fallback은 고정 점수
+      }))
+
+      recommendations.value = {
+        intent_summary: data.message || 'AI 서버 연결 실패로 추천 여행지를 안내합니다.',
+        suggested_attractions: fallbackAttractions,
+        category_groups: [{
+          category: '관광지',
+          intent: '추천 여행지',
+          attractions: fallbackAttractions,
+          count: fallbackAttractions.length
+        }],
+        chat_message_count: 0,
+        fallback: true
+      }
+      chatMessageCount.value = 0
+    } else {
+      // 정상 AI 응답
+      recommendations.value = data
+      chatMessageCount.value = data.chat_message_count
+    }
+
+    if (recommendations.value.category_groups.length === 0) {
       error.value = '추천할 장소가 없습니다. 채팅에서 여행 계획을 논의해보세요!'
     }
   } catch (err) {
